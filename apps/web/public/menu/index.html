@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data: blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Free QR Menu Maker · NIS</title>
+  <meta name="description" content="Free QR menu for your dhaba, cafe, sweet shop or tiffin service. Make a menu link and a table QR in 2 minutes. Customers order on WhatsApp. No sign-up.">
+  <link rel="canonical" href="https://thenispace.com/menu">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Nest of Innovative Space">
+  <meta property="og:title" content="Free QR Menu for your shop · QR Menu Maker">
+  <meta property="og:description" content="Make a menu link and a table QR card in 2 minutes. Customers order on WhatsApp. Free, no sign-up.">
+  <meta property="og:url" content="https://thenispace.com/menu">
+  <meta property="og:image" content="https://thenispace.com/menu/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A dhaba menu on a phone next to its printed QR card. Free QR Menu for your shop, thenispace.com/menu">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free QR Menu for your shop · QR Menu Maker">
+  <meta name="twitter:description" content="Make a menu link and a table QR card in 2 minutes. Customers order on WhatsApp. Free, no sign-up.">
+  <meta name="twitter:image" content="https://thenispace.com/menu/og.jpg">
+  <meta name="theme-color" content="#0C0A14">
+  <link rel="icon" type="image/png" href="/menu/assets/img/nis-icon.png">
+  <link rel="preload" href="/menu/assets/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/menu/css/menu.css">
+  <script type="module" src="/menu/js/app.js"></script>
+</head>
+<body class="booting">
+
+<!-- ======================= MAKER (for the shop owner) ======================= -->
+<div id="maker" class="maker" hidden>
+  <div class="glow" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap">
+    <header class="bar">
+      <a class="brand" href="https://thenispace.com" rel="noopener"><img src="/menu/assets/img/nis-icon.png" alt="" width="26" height="26">NIS</a>
+      <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free · No sign-up</span>
+    </header>
+
+    <section class="hero" aria-labelledby="title">
+      <h1 class="display" id="title"><span>QR Menu</span> <em>Maker</em></h1>
+      <p class="lede">Your shop's menu as a <b>link</b> and a <b>table QR</b>. Customers order on <b>WhatsApp</b>.</p>
+      <p class="hi-line">Bas dish chuno, daam likho. 2 minute ka kaam.</p>
+      <ul class="perks" aria-label="What you get">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Menu link</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><path d="M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 18.5h1.5M18.5 14h2"/></svg>Table QR card</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg>WhatsApp orders</li>
+      </ul>
+      <div class="hero-cta">
+        <button type="button" class="btn primary" id="startBtn">Start my menu</button>
+        <button type="button" class="btn ghost" id="sampleBtn">Try a sample</button>
+      </div>
+    </section>
+
+    <nav class="progress" aria-label="Steps">
+      <ol>
+        <li><button type="button" data-go="1"><b>1</b><span>Shop</span></button></li>
+        <li><button type="button" data-go="2"><b>2</b><span>Dishes</span></button></li>
+        <li><button type="button" data-go="3"><b>3</b><span>WhatsApp</span></button></li>
+        <li><button type="button" data-go="4"><b>4</b><span>Ready</span></button></li>
+      </ol>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="panel" id="step1" data-step="1" aria-labelledby="h1s">
+      <h2 class="panel-h" id="h1s"><small>Step 1 of 4</small>Your shop</h2>
+      <label class="field">
+        <span class="label">Shop name</span>
+        <input id="shopName" type="text" maxlength="40" autocomplete="organization" placeholder="e.g. Sharma Dhaba" enterkeyhint="next">
+      </label>
+      <p class="err" id="err1" role="alert" hidden></p>
+      <fieldset class="types">
+        <legend class="label">Type of shop <span class="hi">Look isi se banega</span></legend>
+        <div class="type-grid" id="typeGrid"></div>
+      </fieldset>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="step2" data-step="2" aria-labelledby="h2s" hidden>
+      <h2 class="panel-h" id="h2s"><small>Step 2 of 4</small>Your dishes</h2>
+      <p class="hi-line sm">Tap a dish to add it, then type its price.</p>
+      <div class="count-line"><span id="dishCount">0</span> / 40 dishes</div>
+      <ol class="mylist" id="myList" aria-label="Dishes on your menu"></ol>
+      <p class="empty" id="emptyList">No dishes yet. Tap below to add. <span class="hi">Neeche se chuno</span></p>
+      <p class="err" id="err2" role="alert" hidden></p>
+
+      <div class="picker">
+        <div class="ptabs" id="groupTabs" role="tablist" aria-label="Dish groups"></div>
+        <div class="chips" id="chips" role="tabpanel"></div>
+      </div>
+
+      <details class="own" id="ownBox">
+        <summary>Add your own dish</summary>
+        <div class="own-in">
+          <label class="field"><span class="label">Dish name</span><input id="ownName" type="text" maxlength="40" placeholder="e.g. Dhaba Special Lassi" enterkeyhint="done"></label>
+          <div class="own-row">
+            <label class="field grow"><span class="label">Group</span><select id="ownGroup"></select></label>
+            <div class="field"><span class="label" id="ownVegL">Mark</span>
+              <div class="seg" role="radiogroup" aria-labelledby="ownVegL">
+                <button type="button" role="radio" aria-checked="true" data-veg="1"><span class="mk veg" aria-hidden="true"></span>Veg</button>
+                <button type="button" role="radio" aria-checked="false" data-veg="0"><span class="mk nv" aria-hidden="true"></span>Non-veg</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn ghost sm" id="ownAdd">Add dish</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel" id="step3" data-step="3" aria-labelledby="h3s" hidden>
+      <h2 class="panel-h" id="h3s"><small>Step 3 of 4</small>Where orders come</h2>
+      <label class="field">
+        <span class="label">WhatsApp number <span class="hi">Order isi pe aayega</span></span>
+        <span class="phone"><span class="cc" aria-hidden="true">+91</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="20" placeholder="98765 43210" aria-describedby="phoneHint"></span>
+      </label>
+      <p class="hint" id="phoneHint">10 digits. Leave empty if you don't take orders on WhatsApp.</p>
+      <label class="field"><span class="label">Open hours <span class="opt">optional</span></span><input id="hours" type="text" maxlength="40" placeholder="e.g. 7 am to 11 pm"></label>
+      <label class="field"><span class="label">One line for customers <span class="opt">optional</span></span><input id="note" type="text" maxlength="80" placeholder="e.g. Free delivery within 2 km"></label>
+      <p class="err" id="err3" role="alert" hidden></p>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="panel" id="step4" data-step="4" aria-labelledby="h4s" hidden>
+      <h2 class="panel-h" id="h4s"><small>Step 4 of 4</small>Your menu is ready</h2>
+      <div class="ready">
+        <div class="phone-frame" aria-label="Preview of your menu">
+          <div class="notch" aria-hidden="true"></div>
+          <div class="screen"><iframe id="preview" title="Menu preview" tabindex="-1" loading="lazy"></iframe></div>
+        </div>
+        <div class="qr-box">
+          <canvas id="qrCanvas" width="300" height="300" role="img" aria-label="QR code for your menu"></canvas>
+          <p class="qr-cap">Scan to test it with your phone</p>
+        </div>
+      </div>
+
+      <label class="field linkfield"><span class="label">Your menu link</span>
+        <input id="linkOut" type="text" readonly spellcheck="false">
+      </label>
+      <p class="meter" id="meter"></p>
+
+      <div class="acts">
+        <button type="button" class="btn primary" id="copyBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy link</span></button>
+        <button type="button" class="btn ghost" id="cardBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>Download QR card</span></button>
+        <button type="button" class="btn ghost" id="shareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Share</span></button>
+        <button type="button" class="btn ghost" id="printBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/></svg><span>Print</span></button>
+      </div>
+      <a class="openlink" id="openMenu" href="#" target="_blank" rel="noopener">Open my menu in a new tab →</a>
+      <div class="editrow"><button type="button" class="linkbtn" id="editBtn">← Edit dishes or prices</button></div>
+      <p class="reprint" id="reprintLine">Changing a price or a dish makes a new link and a new QR. Print the card again after every change.</p>
+      <p class="tip">Print the card, keep it on every table. Share the link on your WhatsApp status and Google Maps listing.<br><span class="hi">Menu badle? Yahan badlo, naya QR chhapo.</span></p>
+    </section>
+
+    <div class="navbar" id="navbar">
+      <button type="button" class="btn ghost" id="backBtn">Back</button>
+      <button type="button" class="btn primary" id="nextBtn">Next</button>
+    </div>
+
+    <footer class="site-foot">Free tool by <a href="https://thenispace.com" rel="noopener">NIS</a> · AI • Tech • Productivity<br>No sign-up. Nothing uploaded. Your menu lives inside the link.<br><button type="button" class="linkbtn" id="resetBtn">Start fresh</button></footer>
+  </div>
+</div>
+
+<!-- ======================= MENU (what customers see) ======================= -->
+<div id="menu" class="menu" hidden>
+  <header class="m-head">
+    <div class="m-band" aria-hidden="true"></div>
+    <div class="m-head-in">
+      <p class="m-kicker" id="mKicker"></p>
+      <h1 class="m-name" id="mName"></h1>
+      <p class="m-tag" id="mTag"></p>
+      <div class="m-meta" id="mMeta"></div>
+      <div class="m-legend"><span><i class="mk veg" aria-hidden="true"></i>Veg</span><span><i class="mk nv" aria-hidden="true"></i>Non-veg</span></div>
+    </div>
+    <div class="m-orn" aria-hidden="true"></div>
+  </header>
+  <nav class="m-tabs" id="mTabs" aria-label="Menu sections"></nav>
+  <main class="m-list" id="mList"></main>
+  <footer class="m-foot"><a href="/menu/" id="mMakeOwn">Menu made free at <b>thenispace.com/menu</b></a></footer>
+
+  <div class="cart" id="cart" aria-live="polite">
+    <button type="button" class="cart-sum" id="cartSum"><small id="cartCount">0 items · <u>See order</u></small><span id="cartText">₹0</span></button>
+    <a class="cart-go" id="cartGo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.1A8 8 0 1 1 20 11.5z"/></svg><span id="cartGoText">Order on WhatsApp</span></a>
+  </div>
+
+  <div class="sheet-back" id="sheetBack" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-grip" aria-hidden="true"></div>
+    <div class="sheet-head"><h2 id="sheetTitle">Your order</h2><button type="button" class="x" id="sheetClose" aria-label="Close">×</button></div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- friendly error for a bad link -->
+<div id="oops" class="oops" hidden>
+  <div class="oops-card" role="alert">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/></svg>
+    <h1 id="oopsTitle">This menu link is incomplete</h1>
+    <p id="oopsText">Part of the link is missing. Please scan the QR again, or ask the shop for a fresh link.</p>
+    <p class="hi">Link adhoora hai. QR dobara scan karo.</p>
+    <a class="btn primary" href="/menu/">Make your own free menu</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="print-area" id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
+</body>
+</html>

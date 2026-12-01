@@ -17,6 +17,8 @@ const nextConfig = {
       { source: '/naksha', destination: '/naksha/index.html' },
       { source: '/papa', destination: '/papa/index.html' },
       { source: '/paisa', destination: '/paisa/index.html' },
+      // /menu/ is sent to /menu by Next (308, hash kept); the page uses /menu/... paths so both work.
+      { source: '/menu', destination: '/menu/index.html' },
     ];
   },
 };
