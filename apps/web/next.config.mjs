@@ -19,6 +19,9 @@ const nextConfig = {
       { source: '/paisa', destination: '/paisa/index.html' },
       // /menu/ is sent to /menu by Next (308, hash kept); the page uses /menu/... paths so both work.
       { source: '/menu', destination: '/menu/index.html' },
+      // /dash is the page for the DASH reel; /dash/app is the app itself. Both use absolute /dash/... paths (see /menu).
+      { source: '/dash', destination: '/dash/index.html' },
+      { source: '/dash/app', destination: '/dash/app/index.html' },
     ];
   },
 };
