@@ -18,9 +18,9 @@
   <link rel="stylesheet" href="/dash/app/css/app.css" />
   <script>
     // set theme, accent and density before the first paint, so there is no flash
-    // film mode (?film=1) is dark; otherwise the saved choice, or the system setting until one is picked
+    // film mode (?film=1) is dark; otherwise the saved choice, or light until one is picked
     try { const s = JSON.parse(localStorage.getItem('atrium.sheet.v4') || 'null'), d = document.documentElement.dataset; let t = s && s.settings && s.settings.theme;
-      if (t !== 'light' && t !== 'dark') t = /[?&]film/.test(location.search) || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      if (t !== 'light' && t !== 'dark') t = /[?&]film/.test(location.search) ? 'dark' : 'light';
       d.theme = t; if (s && s.settings) { d.accent = s.settings.accent; d.density = s.settings.density; } } catch (e) {}
   </script>
 </head>

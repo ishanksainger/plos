@@ -29,6 +29,6 @@
     filmToday: '2026-12-07', // film mode always uses Monday 7 Dec 2026 as today
     sampleRows: rows,
     sampleTSV: rows.map((r) => r.join('\t')).join('\n'),
-    settings: { theme: 'auto', accent: 'orange', density: 'comfortable', limit: 4 }, // theme 'auto': dark in film mode, else the system setting; limit: the normal load (open tasks per person)
+    settings: { theme: 'auto', accent: 'orange', density: 'comfortable', limit: 4 }, // theme 'auto': dark in film mode, else light; limit: the normal load (open tasks per person)
   };
 })();
