@@ -874,7 +874,7 @@
       look() {
         const st = S().settings, th = themeOf();
         return `<div class="sgroup sg-limit"><h3>Normal load</h3><div class="stepper"><button class="step" data-act="limit-step" data-v="-1" aria-label="One task less"${limitOf() <= 1 ? ' disabled' : ''}>−</button><b id="limit-n">${limitOf()}</b><button class="step" data-act="limit-step" data-v="1" aria-label="One task more"${limitOf() >= 12 ? ' disabled' : ''}>+</button><span>open tasks per person</span></div></div>
-          <div class="sgroup sg-theme"><h3>Theme${st.theme !== 'light' && st.theme !== 'dark' ? ' <em>· follows your system</em>' : ''}</h3><div class="themes">${['light', 'dark'].map((t) => `<button class="theme-card${th === t ? ' on' : ''}" data-act="theme" data-v="${t}" aria-pressed="${th === t}"><span class="mini mini-${t}"><i></i><i></i><i></i><i></i></span><span class="tc-l">${icon(t === 'light' ? 'sun' : 'moon', 'i i-xs')}${t === 'light' ? 'Light glass' : 'Dark glass'}</span></button>`).join('')}</div></div>
+          <div class="sgroup sg-theme"><h3>Theme</h3><div class="themes">${['light', 'dark'].map((t) => `<button class="theme-card${th === t ? ' on' : ''}" data-act="theme" data-v="${t}" aria-pressed="${th === t}"><span class="mini mini-${t}"><i></i><i></i><i></i><i></i></span><span class="tc-l">${icon(t === 'light' ? 'sun' : 'moon', 'i i-xs')}${t === 'light' ? 'Light glass' : 'Dark glass'}</span></button>`).join('')}</div></div>
           <div class="sgroup"><h3>Accent colour</h3><div class="swatches">${ACCENTS.map(([k, n, c]) => `<button class="sw${st.accent === k ? ' on' : ''}" data-act="accent" data-v="${k}" aria-pressed="${st.accent === k}" aria-label="${n} accent" style="--sw:${c}"><i></i><span>${n}</span></button>`).join('')}</div></div>
           <div class="sgroup"><h3>Density</h3><div class="seg" role="group" aria-label="Density">${['comfortable', 'compact'].map((d) => `<button data-act="density" data-v="${d}" class="${st.density === d ? 'on' : ''}" aria-pressed="${st.density === d}">${d[0].toUpperCase() + d.slice(1)}</button>`).join('')}</div></div>`;
       },
@@ -952,7 +952,7 @@
 
   // ---------- settings, sidebar ----------
   const darkMQ = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
-  const themeOf = () => { const t = S().settings.theme; return t === 'light' || t === 'dark' ? t : film || (darkMQ && darkMQ.matches) ? 'dark' : 'light'; };
+  const themeOf = () => { const t = S().settings.theme; return t === 'light' || t === 'dark' ? t : film ? 'dark' : 'light'; };   // opens light for everyone (as in the reel); Dark is one click away in Settings
   if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => applySettings());
   function applySettings() {
     const st = S().settings, d = document.documentElement.dataset, th = themeOf();
