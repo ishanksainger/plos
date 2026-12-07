@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Dash: paste your sheet, get a dashboard · NIS</title>
+  <meta name="description" content="Paste your team's task sheet and get a working dashboard. Free: the live demo, the Claude prompt, the skills and the full code.">
+  <link rel="canonical" href="https://thenispace.com/dash">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Nest of Innovative Space">
+  <meta property="og:title" content="Paste your sheet, get a dashboard · Dash">
+  <meta property="og:description" content="Free: the live demo, the Claude prompt, the skills and the full code.">
+  <meta property="og:url" content="https://thenispace.com/dash">
+  <meta property="og:image" content="https://thenispace.com/dash/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Dash team dashboard in a light glass look. Paste your sheet, get a dashboard. thenispace.com/dash">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paste your sheet, get a dashboard · Dash">
+  <meta name="twitter:description" content="Free: the live demo, the Claude prompt, the skills and the full code.">
+  <meta name="twitter:image" content="https://thenispace.com/dash/og.jpg">
+  <meta name="theme-color" content="#E8EFF6">
+  <link rel="icon" type="image/png" href="/dash/img/nis-icon.png">
+  <link rel="preload" href="/dash/app/fonts/Sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/dash/page.css">
+  <script src="/dash/page.js" defer></script>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="https://thenispace.com" rel="noopener"><img src="/dash/img/nis-icon.png" alt="" width="28" height="28">thenispace</a>
+    <span class="pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free · No sign-up</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Dash · team dashboard</p>
+    <h1>Paste your sheet.<br><em>Get a dashboard.</em></h1>
+    <p class="lead">Your team's tasks are already in a spreadsheet. Copy the rows, paste them in, and see what is late and who has too much. Nothing leaves your browser.</p>
+    <div class="cta">
+      <a class="btn primary" href="/dash/app">Open the live demo</a>
+      <a class="btn" href="#prompt">Get the prompt</a>
+      <a class="btn" href="/dash/dash-code.zip" download>Download the code</a>
+    </div>
+    <a class="shot glass" href="/dash/app" aria-label="Open the live demo">
+      <span class="chrome" aria-hidden="true"><i></i><i></i><i></i><b>thenispace.com/dash/app</b></span>
+      <img src="/dash/img/dash-light.jpg" width="1440" height="900" alt="The Dash dashboard: 3 tasks late, who has what, and the tasks due this week, built from a pasted sheet.">
+    </a>
+    <p class="note">Best on a laptop. On the demo, press <b>Try a sample sheet</b>, or paste your own.</p>
+  </section>
+
+  <section class="steps" aria-labelledby="h-steps">
+    <h2 id="h-steps">Make it yourself in 3 steps</h2>
+    <ol>
+      <li class="glass"><span class="n">1</span><h3>Install the 2 skills</h3><p>Two free Claude skills make it look this good. The commands are below.</p></li>
+      <li class="glass"><span class="n">2</span><h3>Paste the prompt</h3><p>Open Claude Code in an empty folder and paste the prompt. Claude builds the dashboard.</p></li>
+      <li class="glass"><span class="n">3</span><h3>Paste your sheet</h3><p>Open <code>index.html</code>, copy your task rows from Excel or Google Sheets, and press Ctrl+V.</p></li>
+    </ol>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Step 1 · The skills</h2>
+    <p class="sub">Run each command once in your terminal. Both are free and open source.</p>
+    <div class="two">
+      <article class="glass card">
+        <h3>Impeccable</h3>
+        <p>Gives Claude a designer's eye: spacing, type and colour.</p>
+        <div class="cmd"><code id="cmd1">npx impeccable install</code><button class="copy" type="button" data-copy="#cmd1" data-done="Copied">Copy</button></div>
+        <p class="src">By Paul Bakaus · Apache 2.0 · <a href="https://github.com/pbakaus/impeccable" rel="noopener">github.com/pbakaus/impeccable</a></p>
+      </article>
+      <article class="glass card">
+        <h3>emil-design-eng</h3>
+        <p>The small details: how things move, press and settle.</p>
+        <div class="cmd"><code id="cmd2">npx skills@latest add emilkowalski/skills --skill emil-design-eng -a claude-code</code><button class="copy" type="button" data-copy="#cmd2" data-done="Copied">Copy</button></div>
+        <p class="src">By Emil Kowalski · MIT · <a href="https://github.com/emilkowalski/skills" rel="noopener">github.com/emilkowalski/skills</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="prompt" aria-labelledby="h-prompt">
+    <div class="head">
+      <div><h2 id="h-prompt">Step 2 · The prompt</h2>
+      <p class="sub">One prompt. It builds the dashboard page from the reel: paste, late list, drag to give, tick, copy back, dark look and colours.</p></div>
+      <button class="btn primary copy" type="button" data-copy="#prompt-text" data-done="Prompt copied">Copy the prompt</button>
+    </div>
+    <div class="glass promptbox"><pre id="prompt-text" tabindex="0">Build me a team dashboard called "Dash" as a small static web app in this folder: index.html, css/app.css, js/app.js.
+
+Plain HTML, CSS and JavaScript only. No libraries, no build step, no network requests, no external fonts or images (system font stack, inline SVG icons). It must work when I double-click index.html.
+
+Before you design anything, load the "impeccable" skill and the "emil-design-eng" skill (if they are installed) and follow them. This prompt is the full brief: do not stop to ask me questions, and do not write a PRODUCT.md or DESIGN.md first.
+
+THE IDEA
+My team's tasks live in a spreadsheet. I copy the rows, press Cmd+V (Ctrl+V) anywhere on the page, and the dashboard builds itself from that sheet. Every name and number on screen comes from the sheet. Nothing is invented and nothing leaves the browser. Keep the tasks and settings in localStorage so a reload keeps them.
+
+READING THE SHEET
+- Tab-separated text (what a spreadsheet copies) or comma-separated text. The first row is the header row.
+- Match columns by meaning, in any order and any case: Task (Task, Title, Item, To do) · Owner (Owner, Assignee, Assigned to, Person, Who, Name) · Due (Due, Due date, Deadline, Date, By) · Status (Status, State, Done, Progress) · Project (Project, Client, Area, Group, List). Ignore other columns and blank rows.
+- Dates: 4 Dec, 4 December, Dec 4, 4 Dec 2026, 04/12/2026 and 4/12/26 (day first), 2026-12-04. No year means this year. A date you cannot read is "No date".
+- Status: Done, Completed, Complete, Yes, ✓, x, 100% mean done. Doing, In progress, Started, WIP mean doing. Anything else means to do.
+- Late = due before today and not done. Due this week = due from today to Sunday, not done.
+- People come from the Owner column, projects from the Project column. Names that differ only in capital letters are one person. A task with no owner is shown under "No owner". Each project gets one calm, cool colour (teal, violet, sky blue ...). Each person gets an avatar made of their initials on a colour picked from their name. No photos.
+
+BEFORE A SHEET IS PASTED
+One glass card in the middle: "Paste your team's sheet here", one line of help ("Copy the rows in your spreadsheet, then press Cmd+V"), and two buttons: "Upload a CSV" and "Try a sample sheet".
+
+THE SAMPLE SHEET (for "Try a sample sheet")
+Headers: Task, Project, Owner, Due, Status. The Due number below is days from today (-5 = five days ago); turn it into a real date such as "4 Dec 2026" when the sample loads, then read the sample through the same code path as a pasted sheet.
+Home page design | New website | Meera | -5 | Done
+Payment page | New website | Kabir | -3 | Doing
+Product photos | Winter sale | Zoya | -2 | Doing
+Banner designs | Winter sale | Kabir | -1 | To do
+Price list | Winter sale | Ananya | -4 | Done
+Email to customers | Winter sale | Rohan | 2 | To do
+Login screen | Mobile app | Kabir | 3 | Doing
+Order tracking | Mobile app | Kabir | 7 | To do
+App store text | Mobile app | Ananya | 9 | To do
+Contact form | New website | Meera | 1 | Doing
+Blog setup | New website | Meera | 4 | To do
+Instagram posts | Winter sale | Zoya | 5 | To do
+Push messages | Mobile app | Rohan | 8 | To do
+Speed test | New website | Rohan | 6 | To do
+Sale landing page | Winter sale | Kabir | 2 | To do
+Logo files | New website | Meera | -6 | Done
+Beta testers list | Mobile app | Rohan | -7 | Done
+FAQ page | New website | Meera | 11 | To do
+
+THE PAGE
+One screen, made for a 1440 x 900 desktop window with no page scroll (it must also fit 1280 x 800; on a narrow window the panels stack). A slim icon rail on the left with the logo and a settings (gear) button. Then, top to bottom:
+
+1. Header. "Your team today" and today's date. A source chip: "From your sheet · 18 rows · pasted just now" (for the sample: "From the sample sheet · 18 rows · loaded just now"). Click the chip and a small card opens, "What was read from your sheet": Rows, People and Projects as three big numbers, "Columns found" as chips, the names of the people, and the line "Nothing else is added. It stays in this browser." On the right: "Paste new sheet" (opens a small box with a text area I can paste into; a new sheet replaces the old one, and the toast has Undo) and the main button "Copy as sheet".
+
+2. One summary line that is always true: "Nothing is late." / "1 task late." / "3 tasks late. Kabir has 2 of them." It is the headline of the page (about 24 px, bold). Name a person only when they have 2 or more of the late tasks and more than anyone else. Always give the number, also when one person has every late task ("2 tasks late. Asha has 2 of them."). A red dot shows when something is late.
+
+3. Four tiles, all counted from the tasks: Open tasks, Due this week, Done (a green ring with "4 of 18" and "22% done") and Late (red, with a "!"). The numbers are big (about 44 px, bold). Click a tile to show those tasks in the task list. The chosen tile is solid white with a dark outline and a small check badge; "Due this week" is chosen at the start.
+
+4. "Who has what". One row per person, the busiest first: avatar, name, "5 open · 2 late", and a load bar with one block per open task. Late blocks come first, red with a white "!"; the rest follow by due date in their project's colour. A dashed line marks the normal load (4 open tasks; a "Limit 4" button lets me pick 2 to 8). At the end of the row a chip: "Over by 1" (red), "Full" (grey) or "Room for 2" (green). Hover a block to see a small card: task, project, due date, and a "Mark done" button.
+
+5. Give a task to someone else. I drag a block onto another person's row (pointer events, so it works with a mouse and a finger). While I drag, a small chip with the task name follows the pointer and the row under it lights up and says "Give to Ananya". When I drop, the block moves to that row, and every bar, chip, count, the summary line and the task list update. A toast says "Banner designs given to Ananya" with Undo.
+
+6. The task list. The title follows the chosen tile ("Due this week", "Late", "Open tasks", "Done") with a count. Each row: a checkbox, the task, its project with a colour dot, the owner's avatar and name, and when it is due ("tomorrow", "in 2 days", "3 days late" in red). When I tick the box the row is struck through and leaves after about 0.6 s, the Done ring grows, and every number updates. A toast offers Undo. A long list scrolls inside its own card; the page itself never scrolls.
+
+7. Projects. Each project with its colour and "done of total" with a thin bar. This is the colour key for the load bars.
+
+8. Copy as sheet. Copies the tasks as they are now (with my changes) as tab-separated text with the sheet's own headers, so I can paste them back into my spreadsheet. If I changed something the sheet had no column for, add that column at the end. A small card under the button says "Copied 18 rows. Paste them into your sheet."
+
+THE BUILD
+Right after a paste the dashboard builds itself in sheet order: the tasks land one by one, about 70 ms apart (an open task pops into its owner's load bar, a done task ticks into the Done ring), then the numbers count up, the task list fills in and the summary line fades in. About 2 seconds in all. Respect prefers-reduced-motion.
+
+THE LOOK: LIQUID GLASS
+This is the part that matters most. It must look like coloured light behind real frosted glass, not like flat white cards.
+- Light theme first. Backdrop: a wash from #CFE8FF through #D5F5E9 to #FFE2D0, with four big soft blurred blobs of colour on it: teal #4FD0C6 top left, periwinkle #7D8BFF top right, peach (the accent mixed with white) bottom centre, sky #7FC4FF bottom left. The colour must show clearly through every card.
+- Glass cards: fill linear-gradient(160deg, rgb(255 255 255 / .5), rgb(255 255 255 / .34)); backdrop-filter: blur(22px) saturate(185%); radius 20 px; a 1 px rim that is bright white at the top left and fades out; shadow 0 24px 48px -24px rgb(15 35 70 / .3). Ink #0F172A, quieter text #4D5B71.
+- One warm accent, orange #FF6B2C, used sparingly: the main button and small selected marks. The main button's text is dark (#1B0B02) on orange; for the other accents use dark or white text, whichever is easier to read. Done is green #22B07D. Late is red #E5484D.
+- Load-bar blocks: about 32 x 28 px, radius 8 px, solid colour: teal #14B8A6, violet #8B5CF6, blue #3B82F6 for the projects; late ones red with a white "!". "Over by" chips are solid red with white text; "Room for" chips are soft green; "Full" is grey.
+- Avatars: a round, saturated two-colour gradient with white initials.
+- Dark theme, just as polished: backdrop #060913 with the same blobs in deep tones (teal #127E86, indigo #3B3FC4, the accent darkened, blue #1C5C9E). Glass: linear-gradient(160deg, rgb(32 40 64 / .58), rgb(14 19 34 / .52)) with a faint light rim. Ink #EEF2F9. Same layout, nothing moves.
+- The gear opens a small settings card. Theme: Light, Dark. Accent: Orange, Teal, Indigo, Rose, Lime, each a button with its name. A change crossfades in about 0.3 s, and the accent also tints the peach blob of the backdrop. Late is always red and done is always green, whatever the accent is.
+- Tabular numbers. At most three text sizes in a card. No emoji as icons. An 8 px grid. Button text must be easy to read on its colour.
+
+RULES
+- Every control is a real button with a visible focus ring. Esc closes cards and menus.
+- Nothing spills out of a card or gets cut off at 1440 x 900 or 1280 x 800, in both themes.
+- No console errors. No text that is not true for the pasted sheet.
+
+CHECK YOUR WORK BEFORE YOU SAY IT IS DONE
+Open the page in a browser yourself and try it with the sample:
+- Rows 18, People 5, Projects 3. Open 14, Done "4 of 18" (22%), Late 3. Summary: "3 tasks late. Kabir has 2 of them."
+- Kabir "5 open · 2 late", "Over by 1". Meera 3 open, Rohan 3, Zoya "2 open · 1 late", Ananya 1 open.
+- Drag "Banner designs" from Kabir to Ananya: Kabir "4 open · 1 late" and "Full", Ananya "2 open · 1 late", summary "3 tasks late."
+- Click the Late tile, then tick "Product photos": Done "5 of 18" (28%), Late 2, summary "2 tasks late."
+- Copy as sheet, then paste that text back in: the same 18 rows, with Banner designs under Ananya and Product photos done.
+- Dark theme and each accent: take a screenshot of each and look at it. Does the colour show through the glass? Is every word easy to read?
+
+Fix what is wrong, then tell me how to open it.</pre></div>
+  </section>
+
+  <section id="code" aria-labelledby="h-code">
+    <h2 id="h-code">Or take the full code</h2>
+    <p class="sub">The exact app from the reel, with 6 more pages (Overview, Analytics, Projects, Team, Inbox, Settings). Plain HTML, CSS and JavaScript. Nothing to install.</p>
+    <div class="glass card codecard">
+      <ol class="mini">
+        <li><span>Download the zip and unzip it.</span></li>
+        <li><span>Double-click <code>index.html</code>.</span></li>
+        <li><span>Paste your sheet (Ctrl+V), or press <b>Try a sample sheet</b>.</span></li>
+      </ol>
+      <a class="btn primary" href="/dash/dash-code.zip" download>Download the code <small>148 KB</small></a>
+    </div>
+  </section>
+
+  <section class="looks" aria-labelledby="h-looks">
+    <h2 id="h-looks">Light, dark, and your colour</h2>
+    <div class="three">
+      <figure class="glass"><img src="/dash/img/dash-dark.jpg" width="960" height="600" loading="lazy" alt="Dash in the dark glass look with the orange accent."><figcaption>Dark glass · Orange</figcaption></figure>
+      <figure class="glass"><img src="/dash/img/dash-indigo.jpg" width="960" height="600" loading="lazy" alt="Dash in the dark glass look with the indigo accent."><figcaption>Dark glass · Indigo</figcaption></figure>
+      <figure class="glass"><img src="/dash/img/dash-rose.jpg" width="960" height="600" loading="lazy" alt="Dash in the light glass look with the rose accent."><figcaption>Light glass · Rose</figcaption></figure>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made by <a href="https://www.instagram.com/thenispace/" rel="noopener">@thenispace</a> · AI · tech · productivity</p>
+    <p class="fine">Your sheet stays in your browser. This page sends nothing anywhere. Fonts: Sora and JetBrains Mono (SIL Open Font License).</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
