@@ -22,6 +22,8 @@ const nextConfig = {
       // /dash is the page for the DASH reel; /dash/app is the app itself. Both use absolute /dash/... paths (see /menu).
       { source: '/dash', destination: '/dash/index.html' },
       { source: '/dash/app', destination: '/dash/app/index.html' },
+      // /kitab is the steps page for the KITAB reel (school book in 3D). It uses absolute /kitab/... paths (see /menu).
+      { source: '/kitab', destination: '/kitab/index.html' },
     ];
   },
 };
