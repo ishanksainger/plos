@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/dimaag/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b0c1e">
+<title>DIMAAG: empty your head, plan tomorrow</title>
+<meta name="description" content="Type everything that is in your head. Press Enter: every thought becomes a card in tomorrow's plan. Next day, tap what is done. Free, nothing leaves your device.">
+<meta property="og:title" content="DIMAAG: empty your head, plan tomorrow">
+<meta property="og:description" content="Type it out, press Enter, see your tomorrow. Done things become stars.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenispace.com/dimaag">
+<meta property="og:image" content="https://thenispace.com/dimaag/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/serif-italic.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="dimaag-brain" data-screen="note">
+<div id="wall" aria-hidden="true"><div class="w"></div><div class="w"></div></div>
+<div id="twinkle" aria-hidden="true"></div>
+<p id="cap" aria-live="polite"></p>
+
+<main>
+  <section id="note" class="screen" aria-label="Empty your head">
+    <form id="box" class="glass">
+      <label for="input" class="head serif">What is in your head?</label>
+      <textarea id="input" rows="4" spellcheck="false" autocomplete="off" enterkeyhint="enter" maxlength="2400"
+        placeholder="gym 6 am, pay light bill, call mummy, milk eggs bread, Goa in January, new sofa?"></textarea>
+      <div class="boxfoot">
+        <span class="hint">Commas between thoughts.</span>
+        <button id="enter" class="round" type="submit">Enter</button>
+      </div>
+    </form>
+    <div class="under">
+      <button id="example" class="link" type="button">Try the example</button>
+      <button id="cancelAdd" class="link" type="button" hidden>Back to my plan</button>
+    </div>
+  </section>
+
+  <section id="board" class="screen" aria-label="Tomorrow">
+    <div class="panel glass">
+      <h1 class="title serif">Tomorrow</h1>
+      <ol id="dayRow" class="slots day"></ol>
+      <div class="shelves">
+        <div class="shelf"><h2 class="serif">Later</h2><ol id="laterRow" class="slots board-small"></ol></div>
+        <div class="shelf"><h2 class="serif">Ideas</h2><ol id="ideasRow" class="slots board-small"></ol></div>
+      </div>
+    </div>
+    <div class="acts"><button id="next" class="btn main" type="button">Next day</button></div>
+    <div class="small"><button id="add" class="link" type="button">+ Add</button><button class="link reset" type="button">Start over</button></div>
+  </section>
+
+  <section id="today" class="screen" aria-label="Today">
+    <div class="todayHead">
+      <h1 class="title serif">Today</h1>
+      <div class="tabs"><button class="tab" type="button" data-tab="later">Later <span>0</span></button><button class="tab" type="button" data-tab="ideas">Ideas <span>0</span></button></div>
+      <div id="dots" class="dots" aria-hidden="true"></div>
+      <p id="count" class="count serif" aria-live="polite">0 of 0 done</p>
+    </div>
+    <div id="strip" class="strip" tabindex="0" aria-label="Your day. Tap a card when it is done."><ol id="stripRow"></ol></div>
+    <div class="small"><button class="link reset" type="button">Start over</button></div>
+  </section>
+
+  <section id="night" class="screen" aria-label="Night">
+    <div id="nightStars" aria-hidden="true"></div>
+    <p class="doneLine serif">Nothing left in your head.</p>
+    <button id="again" class="btn main" type="button">Plan tomorrow</button>
+    <button id="back" class="link" type="button">Back to today</button>
+  </section>
+</main>
+
+<footer><span>Free page by <a href="https://www.instagram.com/thenispace/" rel="noopener" target="_blank">@thenispace</a></span><span class="sep"> · </span><span>Everything stays on this device</span><span class="sep"> · </span><span><button id="credits" class="link" type="button">Photos: Unsplash</button></span></footer>
+
+<div id="fly" aria-hidden="true"></div>
+<dialog id="dlg"></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

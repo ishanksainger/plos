@@ -24,6 +24,8 @@ const nextConfig = {
       { source: '/dash/app', destination: '/dash/app/index.html' },
       // /kitab is the steps page for the KITAB reel (school book in 3D). It uses absolute /kitab/... paths (see /menu).
       { source: '/kitab', destination: '/kitab/index.html' },
+      // /dimaag is the page for the DIMAAG reel (empty your head, plan tomorrow). It uses a base tag for /dimaag/ (see /menu).
+      { source: '/dimaag', destination: '/dimaag/index.html' },
       // /effects is the page for the EFFECTS reel (ten website effects to play). It uses absolute /effects/... paths (see /menu).
       { source: '/effects', destination: '/effects/index.html' },
     ];
