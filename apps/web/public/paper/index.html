@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/paper/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 2026 → a paper film · free</title>
+<meta name="description" content="Pick 6 photos. Get a torn-paper film of your year, saved to your phone. Free, nothing is uploaded.">
+<meta property="og:title" content="Your 2026 → a paper film">
+<meta property="og:description" content="Pick 6 photos, tap Make, save the video. Free. Nothing is uploaded.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thenispace.com/paper">
+<meta property="og:image" content="https://thenispace.com/paper/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EFE6D2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23C8372D%27/%3E%3Ctext x=%2716%27 y=%2724%27 font-size=%2722%27 text-anchor=%27middle%27 fill=%27%23FBF8F1%27 font-family=%27Georgia%27%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap" data-page="paper-film">
+  <header class="head">
+    <h1>Your 2026 <span class="arrow">→</span> a&nbsp;paper&nbsp;film.</h1>
+    <p class="sub">Free. On your phone. Nothing is uploaded.</p>
+  </header>
+  <section class="stage-col">
+    <div class="stage" id="stage">
+      <video id="demo" class="demo" muted playsinline autoplay loop preload="metadata" aria-label="A sample paper film">
+        <source src="demo.mp4" type="video/mp4">
+      </video>
+      <canvas id="view" class="view" hidden aria-label="Your paper film"></canvas>
+      <div class="counter" id="counter" hidden></div>
+    </div>
+    <div class="under" id="under" hidden>
+      <button class="btn big red save" id="saveBtn" data-state="wait" disabled><i id="saveFill"></i><span>Getting your video ready… 0%</span></button>
+      <p class="hint" id="saveHint">Keep this screen open. It takes about a minute.</p>
+      <button class="btn" id="replay" disabled>Play again</button>
+      <div class="done" id="done" hidden>
+        <p>Post it. It already has music.</p>
+        <button class="link" id="again">Make another</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="inapp" id="inapp" hidden>
+      <svg class="inapp-arrow" viewBox="0 0 120 120" aria-hidden="true"><path d="M10 110 C 40 60, 70 40, 100 14" fill="none" stroke="#C8372D" stroke-width="7" stroke-linecap="round"/><path d="M78 12 L 104 10 L 98 36" fill="none" stroke="#C8372D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <p class="inapp-big">Tap <b>•••</b> up there, then <b>Open in browser</b>.</p>
+      <p class="inapp-small" id="inappWhy">Instagram's own browser can't save videos.</p>
+      <div id="inappTries"></div>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li class="step" id="step1">
+        <div class="num">1</div>
+        <div class="body">
+          <label class="btn big" for="files" id="pickBtn">Pick 6 photos</label>
+          <input id="files" type="file" accept="image/*" multiple hidden>
+          <button class="link" id="samples">or try sample photos</button>
+          <p class="hint">The first photo is the star. Photos of people get cut out like stickers.</p>
+          <p class="cutstatus" id="cutStatus" role="status" hidden></p>
+          <p class="hint wordhint" id="wordHint" hidden>Add a word under a photo if you like: GOA, DIWALI, MAA.</p>
+          <div class="tray" id="tray"></div>
+        </div>
+      </li>
+      <li class="step" id="step2">
+        <div class="num">2</div>
+        <div class="body">
+          <label class="lbl" for="title">Your title <span class="count" id="titleCount" hidden></span></label>
+          <input id="title" class="title" maxlength="22" value="My 2026" autocomplete="off" enterkeyhint="go">
+        </div>
+      </li>
+      <li class="step" id="step3">
+        <div class="num">3</div>
+        <div class="body">
+          <button class="btn big red" id="make" disabled>Make my film</button>
+          <p class="hint" id="makeHint">Pick 6 photos first.</p>
+        </div>
+      </li>
+    </ol>
+    <p class="err" id="err" role="alert" hidden></p>
+    <p class="foot">Made by The Nest of Innovative Space · thenispace.com</p>
+    <pre class="debug" id="debug" hidden></pre>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

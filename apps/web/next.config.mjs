@@ -28,6 +28,8 @@ const nextConfig = {
       { source: '/dimaag', destination: '/dimaag/index.html' },
       // /effects is the page for the EFFECTS reel (ten website effects to play). It uses absolute /effects/... paths (see /menu).
       { source: '/effects', destination: '/effects/index.html' },
+      // /paper is the page for the PAPER FILM reel (six photos in, a paper film out, made on the phone). It uses a base tag for /paper/ (see /menu).
+      { source: '/paper', destination: '/paper/index.html' },
     ];
   },
 };
