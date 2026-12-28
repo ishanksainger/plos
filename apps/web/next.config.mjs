@@ -26,10 +26,10 @@ const nextConfig = {
       { source: '/kitab', destination: '/kitab/index.html' },
       // /dimaag is the page for the DIMAAG reel (empty your head, plan tomorrow). It uses a base tag for /dimaag/ (see /menu).
       { source: '/dimaag', destination: '/dimaag/index.html' },
+      // /edit is the steps page for the EDIT reel (I only filmed this, Claude edited the rest). It uses a base tag for /edit/ (see /menu).
+      { source: '/edit', destination: '/edit/index.html' },
       // /effects is the page for the EFFECTS reel (ten website effects to play). It uses absolute /effects/... paths (see /menu).
       { source: '/effects', destination: '/effects/index.html' },
-      // /paper is the page for the PAPER FILM reel (six photos in, a paper film out, made on the phone). It uses a base tag for /paper/ (see /menu).
-      { source: '/paper', destination: '/paper/index.html' },
     ];
   },
 };
